@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>파랑 — 부산 바다 준비 체크리스트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Gowun+Dodum&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#092638; --blue:#0078a8; --sea:#c9f0f2; --foam:#effcfb; --coral:#ff6f61; --sand:#f5dfb4; --paper:#fffdf7; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'Gowun Dodum',sans-serif; min-height:100vh; overflow-x:hidden; }
+    .grain { position:fixed; inset:0; opacity:.18; pointer-events:none; z-index:3; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
+    header { display:flex; align-items:center; justify-content:space-between; padding:24px clamp(24px,7vw,104px); border-bottom:1px solid rgba(9,38,56,.15); }
+    .brand { font-family:'Playfair Display',serif; font-size:30px; letter-spacing:-1.6px; font-style:italic; }
+    .header-right { display:flex; align-items:center; gap:24px; }
+    .my-link { border:0; background:transparent; font:11px 'DM Mono',monospace; letter-spacing:.09em; color:var(--ink); cursor:pointer; padding:7px 0; border-bottom:1px solid var(--ink); }
+    .location { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; display:flex; align-items:center; gap:8px; }
+    .pin { width:8px; height:8px; border-radius:50%; background:var(--coral); display:inline-block; }
+    main { max-width:1240px; margin:0 auto; padding:clamp(52px,9vw,112px) clamp(24px,7vw,104px) 90px; }
+    .eyebrow { font-family:'DM Mono',monospace; color:var(--blue); letter-spacing:.13em; font-size:11px; }
+    h1 { font-family:'Playfair Display',serif; font-size:clamp(47px,7vw,87px); font-weight:600; letter-spacing:-.065em; line-height:.98; max-width:720px; margin:18px 0 26px; }
+    h1 em { color:var(--blue); font-style:italic; }
+    .intro { max-width:455px; font-size:17px; line-height:1.75; color:#47606c; margin:0 0 58px; }
+    .question { display:flex; align-items:center; gap:14px; margin-bottom:21px; font-size:19px; font-weight:bold; }
+    .number { background:var(--ink); color:white; border-radius:50%; width:28px; height:28px; display:grid; place-items:center; font-family:'DM Mono',monospace; font-size:12px; }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .spot-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:52px; }
+    button.spot-choice { font:inherit; text-align:left; border:1px solid rgba(9,38,56,.2); background:white; color:var(--ink); padding:16px; min-height:103px; cursor:pointer; transition:.2s ease; }
+    button.spot-choice:hover, button.spot-choice.active { background:var(--sea); border-color:var(--blue); transform:translateY(-2px); }
+    .spot-choice strong { display:block; font-size:16px; }
+    .spot-choice small { display:block; margin-top:7px; color:#5c737b; font-size:11px; }
+    .recommend { display:none; align-items:center; gap:12px; background:var(--ink); color:white; padding:15px 18px; margin:-30px 0 23px; font-size:13px; }.recommend.show { display:flex; }.recommend b { color:#a8eeee; }.recommend-emoji { font-size:22px; }.rec-mark { display:none; float:right; font-size:15px; }.spot-choice.recommended .rec-mark { display:inline; }
+    .beach-panel { display:none; grid-template-columns:1.1fr .9fr; margin:-29px 0 52px; border:1px solid #b7e5e7; background:#effcfb; }
+    .beach-panel.show { display:grid; animation:up .35s ease both; }
+    .beach-photo { min-height:280px; background-size:cover; background-position:center; position:relative; }
+    .beach-photo { transition:background-image .55s ease; }
+    .gallery-count { position:absolute; top:16px; right:17px; z-index:2; background:rgba(255,255,255,.86); color:var(--ink); font:10px 'DM Mono',monospace; padding:7px 9px; }
+    .beach-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(0,32,47,.52),transparent 55%); }
+    .photo-caption { position:absolute; bottom:22px; left:24px; color:white; z-index:1; font-family:'Playfair Display',serif; font-size:29px; }
+    .conditions { padding:27px; }
+    .conditions h3 { margin:0 0 9px; font-family:'Playfair Display',serif; font-size:26px; }
+    .conditions > p { margin:0 0 19px; color:#547078; font-size:13px; line-height:1.6; }
+    .stats { display:grid; grid-template-columns:repeat(2,1fr); border-top:1px solid #b7dce0; }
+    .stat { padding:12px 4px; border-bottom:1px solid #b7dce0; font-family:'DM Mono',monospace; font-size:10px; color:#537079; }
+    .stat b { display:block; color:var(--ink); font-family:'Gowun Dodum',sans-serif; font-size:16px; margin-top:5px; }
+    .condition-note { margin-top:15px; color:var(--blue); font-size:12px; line-height:1.55; }
+    .popular { display:none; margin:34px 0 52px; border-top:2px solid var(--ink); }.popular.show { display:block; }.popular h3 { font-family:'Playfair Display',serif; font-size:25px; margin:21px 0 5px; }.popular-sub { color:#63777c; font-size:12px; margin:0 0 15px; }.popular-review { border-top:1px solid #d3dddd; padding:15px 0; }.popular-head { display:flex; justify-content:space-between; font-size:13px; }.popular-review p { margin:7px 0; line-height:1.6; font-size:13px; }.author { color:#5f7b82; font-size:11px; }.like { border:1px solid #a9bec1; background:white; color:var(--ink); padding:6px 9px; font:11px 'DM Mono',monospace; cursor:pointer; }.like:hover { background:var(--sea); }
+    button.purpose { font:inherit; text-align:left; color:var(--ink); border:1px solid rgba(9,38,56,.2); background:white; min-height:175px; padding:21px; cursor:pointer; transition:.25s ease; position:relative; overflow:hidden; }
+    button.purpose:hover, button.purpose.active { color:white; border-color:var(--blue); background:var(--blue); transform:translateY(-4px); box-shadow:0 12px 0 rgba(9,38,56,.12); }
+    .icon { font-size:35px; display:block; margin-bottom:28px; filter:saturate(.9); }
+    .purpose strong { font-size:18px; display:block; }
+    .purpose small { display:block; margin-top:4px; color:#6f8790; font-size:12px; transition:.2s; }
+    .purpose:hover small,.purpose.active small { color:#d8f6f6; }
+    .purpose .arrow { position:absolute; right:18px; bottom:14px; font-family:'DM Mono',monospace; font-size:19px; }
+    .result { margin-top:60px; display:none; grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr); background:var(--foam); border:1px solid #b7e5e7; }
+    .result.show { display:grid; animation:up .45s ease both; }
+    @keyframes up { from {opacity:0; transform:translateY(18px)} to {opacity:1; transform:none} }
+    .checklist { padding:clamp(27px,4vw,48px); }
+    .result-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--blue); }
+    h2 { font-family:'Playfair Display',serif; font-size:clamp(31px,4vw,47px); letter-spacing:-.045em; margin:11px 0 26px; line-height:1.1; }
+    .items { list-style:none; padding:0; margin:0; border-top:1px solid #b7dce0; }
+    .items li { display:flex; align-items:center; gap:13px; padding:14px 2px; border-bottom:1px solid #b7dce0; cursor:pointer; font-size:15px; }
+    .items input { appearance:none; width:19px; height:19px; border:1.5px solid var(--blue); border-radius:50%; margin:0; cursor:pointer; background:white; flex:none; }
+    .items input:checked { background:var(--blue); box-shadow:inset 0 0 0 4px var(--foam); }
+    .items input:checked + span { text-decoration:line-through; color:#6f8990; }
+    .aside { background:var(--sand); padding:clamp(27px,4vw,48px); display:flex; flex-direction:column; justify-content:space-between; }
+    .aside-title { font-family:'Playfair Display',serif; font-size:27px; line-height:1.12; margin:0 0 16px; }
+    .tip { line-height:1.7; font-size:14px; color:#4b5d60; }
+    .weather { margin-top:38px; border-top:1px solid rgba(9,38,56,.24); padding-top:20px; font-family:'DM Mono',monospace; font-size:11px; line-height:1.8; }
+    .share { margin-top:25px; background:var(--ink); color:white; border:0; padding:14px 17px; cursor:pointer; font:12px 'DM Mono',monospace; letter-spacing:.04em; align-self:flex-start; }
+    .share:hover { background:var(--coral); }
+    footer { padding:25px clamp(24px,7vw,104px); display:flex; justify-content:space-between; border-top:1px solid rgba(9,38,56,.15); color:#6b7c80; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.04em; }
+    .toast { position:fixed; z-index:10; bottom:28px; left:50%; transform:translate(-50%,110px); background:var(--ink); color:white; padding:15px 22px; font-size:14px; box-shadow:0 12px 28px rgba(0,0,0,.18); transition:.35s ease; white-space:nowrap; }
+    .toast.show { transform:translate(-50%,0); }
+    .my-page { position:fixed; inset:0; z-index:11; background:rgba(4,28,39,.54); display:none; padding:22px; overflow:auto; }
+    .my-page.show { display:block; }
+    .my-sheet { position:relative; background:var(--paper); width:min(740px,100%); min-height:90vh; margin:auto; padding:clamp(34px,6vw,70px); }
+    .my-sheet h2 { margin-top:12px; }.my-intro { color:#5c737b; margin-bottom:28px; }
+    .profile { display:flex; gap:16px; align-items:center; padding:20px; background:var(--sand); margin:25px 0; }.avatar-wrap { position:relative; width:62px; height:62px; flex:none; }.avatar { width:62px; height:62px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:white; font:21px 'Playfair Display',serif; background-size:cover; background-position:center; }.avatar-edit { position:absolute; right:-4px; bottom:-3px; width:23px; height:23px; border-radius:50%; border:1px solid white; background:var(--blue); color:white; font-size:12px; cursor:pointer; display:grid; place-items:center; }.profile input { border:0; border-bottom:1px solid #7c725c; background:transparent; font:20px 'Playfair Display',serif; color:var(--ink); padding:5px 0; width:190px; }.profile textarea { display:block; border:0; background:transparent; color:#6f664f; font:12px 'Gowun Dodum',sans-serif; margin-top:5px; padding:0; width:260px; resize:none; }
+    .close-my { position:absolute; top:22px; right:24px; border:0; background:none; font-size:31px; cursor:pointer; color:var(--ink); }
+    .visit-form { background:var(--foam); padding:20px; display:grid; gap:10px; }
+    .visit-form select,.visit-form textarea { width:100%; border:1px solid #b7dce0; padding:12px; font:14px 'Gowun Dodum',sans-serif; background:white; color:var(--ink); }
+    .visit-form textarea { min-height:100px; resize:vertical; }.save-review { justify-self:end; border:0; background:var(--blue); color:white; padding:12px 15px; font:12px 'DM Mono',monospace; cursor:pointer; }
+    .photo-input { font-size:12px; color:#587078; }.review-photo { display:block; width:100%; max-height:220px; object-fit:cover; margin-top:12px; }
+    .records { margin-top:28px; }.record { border-top:1px solid #c7d8d8; padding:17px 0; }.record-head { display:flex; justify-content:space-between; font-size:13px; }.record-head b { font-size:16px; }.record-date { color:#6c858b; font:10px 'DM Mono',monospace; }.record p { margin:10px 0 0; color:#527079; line-height:1.65; font-size:14px; }.empty { color:#6c858b; font-size:14px; }
+    .review-controls { display:flex; gap:10px; }.review-controls select { flex:1; border:1px solid #b7dce0; padding:11px; background:white; font:13px 'Gowun Dodum',sans-serif; }
+    @media (max-width:720px) { .cards,.spot-cards{grid-template-columns:repeat(2,1fr)} .result.show,.beach-panel.show{grid-template-columns:1fr} .location{display:none} button.purpose{min-height:150px} .beach-photo{min-height:220px} }
+    @media (max-width:390px) { .cards,.spot-cards{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header><div class="brand">parang</div><div class="header-right"><button class="my-link" id="openReviews">REVIEWS</button><button class="my-link" id="openMy">MY PAGE</button><div class="location"><i class="pin"></i> BUSAN, SOUTH KOREA</div></div></header>
+  <main>
+    <div class="eyebrow">A SMALL GUIDE FOR A BIG BLUE DAY</div>
+    <h1>오늘 바다는<br><em>무엇</em>을 위해 갈까?</h1>
+    <p class="intro">파랑은 부산 바다를 더 가볍고 즐겁게 떠날 수 있도록, 당신의 목적에 딱 맞는 준비물을 챙겨드려요.</p>
+    <div class="question"><span class="number">01</span> 어디로 갈지 골라주세요.</div>
+    <div class="spot-cards" id="spotCards">
+      <button class="spot-choice" data-spot="gwangalli"><strong>광안리 해수욕장 <span class="rec-mark">✨</span></strong><small>야경 · 카페 · 도시의 바다</small></button>
+      <button class="spot-choice" data-spot="songjeong"><strong>송정 해수욕장 <span class="rec-mark">✨</span></strong><small>서핑 · 넓은 모래사장</small></button>
+      <button class="spot-choice" data-spot="cheongsapo"><strong>청사포 <span class="rec-mark">✨</span></strong><small>등대 · 산책 · 노을</small></button>
+      <button class="spot-choice" data-spot="dadaepo"><strong>다대포 해수욕장 <span class="rec-mark">✨</span></strong><small>일몰 · 피크닉 · 낙조</small></button>
+    </div>
+    <div class="recommend" id="recommend"><span class="recommend-emoji">✨</span><span><b>오늘의 바다 추천 · <span id="recSpot">청사포</span></b><br><span id="recReason">현재 바다 정보를 확인하고 있어요.</span></span></div>
+    <section class="beach-panel" id="beachPanel" aria-live="polite">
+      <div class="beach-photo" id="beachPhoto"><span class="gallery-count" id="galleryCount">01 / 03</span><span class="photo-caption" id="photoCaption"></span></div>
+      <div class="conditions"><h3>오늘의 바다 정보</h3><p id="conditionPlace">해변을 선택하면 해당 장소의 최신 정보를 불러옵니다.</p><div class="stats"><div class="stat">날씨<b id="weather">—</b></div><div class="stat">기온<b id="temp">—</b></div><div class="stat">자외선 지수<b id="uv">—</b></div><div class="stat">파고<b id="wave">—</b></div><div class="stat">다음 만조<b id="tide">확인 중</b></div><div class="stat">풍속<b id="wind">—</b></div></div><p class="condition-note" id="conditionNote">실시간 데이터를 불러오는 중입니다.</p></div>
+    </section>
+    <div class="question"><span class="number">02</span> 오늘의 목적을 골라주세요.</div>
+    <div class="cards" id="cards">
+      <button class="purpose" data-key="surf"><span class="icon">🏄</span><strong>파도 타기</strong><small>서핑 · SUP</small><span class="arrow">↗</span></button>
+      <button class="purpose" data-key="photo"><span class="icon">📷</span><strong>장면 담기</strong><small>사진 · 영상</small><span class="arrow">↗</span></button>
+      <button class="purpose" data-key="food"><span class="icon">🦪</span><strong>맛 찾아가기</strong><small>로컬 맛집 · 카페</small><span class="arrow">↗</span></button>
+      <button class="purpose" data-key="rest"><span class="icon">⛱️</span><strong>그냥 쉬기</strong><small>산책 · 피크닉</small><span class="arrow">↗</span></button>
+    </div>
+    <section class="result" id="result" aria-live="polite">
+      <div class="checklist"><div class="result-label">YOUR BLUE LIST</div><h2 id="resultTitle">준비 체크리스트</h2><ul class="items" id="items"></ul></div>
+      <aside class="aside"><div><p class="aside-title" id="tipTitle">바다를 즐기는 작은 팁</p><p class="tip" id="tipText"></p></div><div class="weather">CHECK BEFORE YOU GO<br>파고 · 풍속 · 일몰 시간<br><span id="spot">BUSAN COAST</span></div><button class="share" id="share">체크리스트 복사하기</button></aside>
+    </section>
+  </main>
+  <footer><span>PARANG © 2026</span><span>PACK LIGHT, STAY BLUE.</span></footer>
+  <div class="toast" id="toast">✓ 체크리스트 완료! 즐거운 바다 여행 되세요 🌊</div>
+  <section class="popular" id="popular"><h3><span id="popularSpot">이 바다</span> 인기 리뷰</h3><p class="popular-sub">좋아요 순으로 정렬된 공개 리뷰예요.</p><div id="popularList"></div></section>
+  <section class="my-page" id="reviewPage" aria-hidden="true"><div class="my-sheet"><button class="close-my" id="closeReviews">×</button><div class="eyebrow">THE BLUE COMMUNITY</div><h2>공개 리뷰</h2><p class="my-intro">다른 여행자들이 남긴 부산 바다 이야기예요.</p><div class="review-controls"><select id="reviewOrder"><option value="latest">최신순</option><option value="popular">인기순</option></select><select id="reviewFilter"><option value="all">모든 바다</option><option>광안리 해수욕장</option><option>송정 해수욕장</option><option>청사포</option><option>다대포 해수욕장</option></select></div><div class="records" id="reviewFeed"></div></div></section>
+  <section class="my-page" id="myPage" aria-hidden="true"><div class="my-sheet"><button class="close-my" id="closeMy">×</button><div class="eyebrow">MY BLUE LOG</div><h2>나의 바다 기록</h2><div class="profile"><div class="avatar-wrap"><div class="avatar" id="avatar">P</div><label class="avatar-edit" title="프로필 사진 변경">✎<input id="profilePhoto" type="file" accept="image/*" hidden></label></div><div><input id="profileName" maxlength="16" value="파랑 여행자" aria-label="프로필 이름"><textarea id="profileBio" maxlength="70" rows="2" placeholder="나를 소개하는 한마디"></textarea></div></div><p class="my-intro">다녀온 부산의 바다와 그날의 감상을 사진과 함께 오래 남겨보세요.</p><div class="visit-form"><select id="reviewSpot"><option value="">다녀온 바다 선택</option><option>광안리 해수욕장</option><option>송정 해수욕장</option><option>청사포</option><option>다대포 해수욕장</option></select><textarea id="reviewText" placeholder="어떤 바다였나요? 좋아했던 순간을 남겨주세요."></textarea><label class="photo-input">사진 여러 장 첨부 (최대 6장) <input id="reviewPhoto" type="file" accept="image/*" multiple></label><label class="photo-input"><input id="reviewPublic" type="checkbox"> 이 리뷰를 공개해 인기 리뷰에 올리기</label><button class="save-review" id="saveReview">기록 남기기</button></div><div class="records" id="records"></div></div></section>
+  <script>
+    const spots = {
+      gwangalli:{name:'광안리 해수욕장', note:'광안대교가 반짝이는 저녁이 특히 아름다워요. 해변 산책 뒤 카페 거리를 함께 즐겨보세요.', lat:35.1531, lon:129.1187, photoQuery:'Gwangalli Beach Busan'},
+      songjeong:{name:'송정 해수욕장', note:'파도가 비교적 잔잔한 날이 많아 초보 서핑과 여유로운 바다 산책에 잘 어울려요.', lat:35.1796, lon:129.1999, photoQuery:'Songjeong Beach Busan'},
+      cheongsapo:{name:'청사포', note:'다릿돌전망대와 빨강·하양 등대가 있는 바다예요. 해 질 무렵의 빛을 놓치지 마세요.', lat:35.1601, lon:129.1901, photoQuery:'Cheongsapo Busan'},
+      dadaepo:{name:'다대포 해수욕장', note:'넓은 갯벌과 긴 해변 너머로 떨어지는 일몰이 매력적인, 느긋하게 머물기 좋은 바다예요.', lat:35.0461, lon:128.9675, photoQuery:'Dadaepo Beach Busan'}
+    };
+    // 선택한 바다의 인기 리뷰를 팁과 체크리스트 바로 아래에 배치합니다.
+    document.querySelector('#result').after(document.querySelector('#popular'));
+    const data = {
+      surf:{title:'파도 타기 전, 챙길 것', spot:'SONGJEONG · DADAEP O', tipTitle:'파도는 보고, 바다는 존중하고.', tip:'입수 전에는 파고와 이안류 예보를 꼭 확인하세요. 처음이라면 송정의 강습을 예약하고, 혼자 먼 바다로 나가지 않기로 약속해요.', items:['래시가 연결된 서프보드','래시가드 또는 수영복','비치타월과 여벌 옷','방수 선크림 SPF 50+','물과 가벼운 간식','강습·렌탈 예약 확인']},
+      photo:{title:'장면 담기 전, 챙길 것', spot:'CHEONGSAPO · GWANGALLI', tipTitle:'빛이 낮아질수록 바다는 깊어져요.', tip:'청사포의 다릿돌전망대와 광안리의 노을은 해 지기 한 시간 전부터 가장 아름다워요. 바닷바람에 대비해 렌즈 천도 챙겨요.', items:['카메라 또는 휴대폰','보조 배터리와 충전 케이블','여분 메모리 카드','렌즈 클리너·마른 천','바람 막아줄 얇은 겉옷','일몰 시간 미리 확인']},
+      food:{title:'맛 찾아가기 전, 챙길 것', spot:'JAGALCHI · HAERIDAN-GIL', tipTitle:'배는 비워두고, 발은 편하게.', tip:'자갈치에서 해산물을 즐기고 해리단길 카페까지 이어가 보세요. 인기 식당은 대기 시간이 길 수 있으니 원격 줄서기 가능 여부를 먼저 확인해요.', items:['가고 싶은 식당 2~3곳','편한 신발','대기용 보조 배터리','물티슈와 작은 가방','예약·웨이팅 앱 확인','현금 또는 간편결제 수단']},
+      rest:{title:'아무것도 안 하기 전, 챙길 것', spot:'DADAEP O · ILGWANG', tipTitle:'가만히 있는 것도 근사한 일정.', tip:'돗자리 하나를 펴고 파도 소리에 집중해 보세요. 햇볕이 강한 시간이라면 그늘을 만들 작은 우산도 좋은 동반자가 됩니다.', items:['돗자리 또는 큰 비치타월','물과 좋아하는 간식','모자·선글라스·선크림','가벼운 책 또는 이어폰','쓰레기 담을 작은 봉투','얇은 겉옷']}
+    };
+    let selectedPurposes=[], selectedSpot, seaAdditions=[], slideTimer, slideIndex=0;
+    async function recommendBeach(){try{const j=await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.15&longitude=129.12&current=weather_code,wind_speed_10m&daily=uv_index_max&timezone=Asia%2FSeoul&forecast_days=1').then(r=>r.json());const wind=j.current.wind_speed_10m,uv=j.daily.uv_index_max?.[0]||0;const key=wind>24?'gwangalli':uv>7?'songjeong':'cheongsapo';const reason=wind>24?'바람이 강한 날이라 카페와 야경을 함께 즐기기 좋은 곳이에요.':uv>7?'햇볕이 강한 오늘은 활동적인 해변을 짧고 가볍게 즐겨보세요.':'바람이 비교적 잔잔해 산책과 노을을 즐기기 좋아요.';document.querySelector(`[data-spot="${key}"]`).classList.add('recommended');document.querySelector('#recSpot').textContent=spots[key].name;document.querySelector('#recReason').textContent=reason;document.querySelector('#recommend').classList.add('show')}catch(e){}} recommendBeach();
+    const result=document.querySelector('#result'), items=document.querySelector('#items');
+    document.querySelectorAll('.spot-choice').forEach(btn=>btn.addEventListener('click',()=>{
+      selectedSpot=spots[btn.dataset.spot]; document.querySelectorAll('.spot-choice').forEach(x=>x.classList.toggle('active',x===btn));
+      slideIndex=0; clearInterval(slideTimer); loadBeachPhotos(selectedSpot); renderPopular(selectedSpot.name);
+      document.querySelector('#photoCaption').textContent=selectedSpot.name; document.querySelector('#conditionPlace').textContent=`${selectedSpot.name} 기준 실시간 예보`;
+      document.querySelector('#beachPanel').classList.add('show'); getSeaInfo(selectedSpot); if(selectedPurposes.length) renderResult();
+    }));
+    async function loadBeachPhotos(spot){
+      const photo=document.querySelector('#beachPhoto'); photo.style.backgroundImage='linear-gradient(135deg,#126d93,#c9f0f2)'; document.querySelector('#galleryCount').textContent='사진 불러오는 중';
+      try { const url=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(spot.photoQuery)}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=1400&format=json&origin=*`; const json=await fetch(url).then(r=>r.json()); const photos=Object.values(json.query?.pages||{}).map(p=>p.imageinfo?.[0]?.thumburl).filter(Boolean); if(!photos.length) throw Error('no photos'); spot.photos=photos; showSlide(); slideTimer=setInterval(()=>{slideIndex=(slideIndex+1)%spot.photos.length;showSlide()},5000); }
+      catch(e){document.querySelector('#galleryCount').textContent='해변 사진을 불러오지 못했어요'; photo.style.backgroundImage='linear-gradient(135deg,#126d93,#c9f0f2)'}
+    }
+    function showSlide(){ if(!selectedSpot?.photos?.length)return; document.querySelector('#beachPhoto').style.backgroundImage=`url('${selectedSpot.photos[slideIndex]}')`; document.querySelector('#galleryCount').textContent=`${String(slideIndex+1).padStart(2,'0')} / ${String(selectedSpot.photos.length).padStart(2,'0')}`; }
+    const weatherName={0:'맑음',1:'대체로 맑음',2:'구름 조금',3:'흐림',45:'안개',51:'이슬비',61:'비',71:'눈',80:'소나기',95:'뇌우'};
+    const setStat=(id,text)=>document.querySelector('#'+id).textContent=text;
+    async function getSeaInfo(spot){
+      seaAdditions=[]; document.querySelector('#conditionNote').textContent='실시간 데이터를 불러오는 중입니다.';
+      try {
+        const [land,marine]=await Promise.all([
+          fetch(`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=uv_index_max&timezone=Asia%2FSeoul&forecast_days=1`).then(r=>r.json()),
+          fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${spot.lat}&longitude=${spot.lon}&current=wave_height&timezone=Asia%2FSeoul`).then(r=>r.json())
+        ]);
+        const c=land.current, u=land.daily.uv_index_max?.[0], w=marine.current?.wave_height;
+        setStat('weather',weatherName[c.weather_code]||'변화 중'); setStat('temp',`${Math.round(c.temperature_2m)}°C`); setStat('uv',u==null?'—':`${u.toFixed(1)} / 11`); setStat('wave',w==null?'—':`${w.toFixed(1)} m`); setStat('wind',`${Math.round(c.wind_speed_10m)} km/h`);
+        // 정확한 만조 시각은 항만별 조석 관측 API가 필요하므로, 오해를 막기 위해 검증 가능한 공식 정보로 연결합니다.
+        setStat('tide','공식 조석표 확인');
+        if(u>=6) seaAdditions.push('자외선이 강해요 — 모자와 SPF 50+ 선크림');
+        if(c.temperature_2m<=18) seaAdditions.push('기온이 낮아요 — 바람 막이 겉옷');
+        if(w>=1) seaAdditions.push('파고가 있어요 — 해안 가까이에서 활동하기');
+        if(c.weather_code>=51) seaAdditions.push('비 예보 — 방수 파우치 또는 우산');
+        document.querySelector('#conditionNote').textContent=seaAdditions.length ? '현재 조건에 맞춰 체크리스트에 준비물이 추가됐어요.' : '현재 조건은 비교적 무난해요. 출발 직전 한 번 더 확인해 주세요.';
+      } catch(e) { setStat('weather','연결 실패'); setStat('temp','—'); setStat('uv','—'); setStat('wave','—'); setStat('wind','—'); setStat('tide','공식 조석표 확인'); document.querySelector('#conditionNote').textContent='정보를 불러오지 못했어요. 네트워크를 확인한 뒤 다시 선택해 주세요.'; }
+      if(selectedPurposes.length) renderResult();
+    }
+    function renderResult(){
+      const place=selectedSpot || {name:'부산 바다', note:'출발 전 날씨와 조석 정보를 확인해요.'};
+      const purposeNames=selectedPurposes.map(x=>x.strong).join(' · ');
+      document.querySelector('#resultTitle').textContent=`${place.name}에서 ${purposeNames}`;
+      document.querySelector('#tipTitle').textContent='오늘의 한 줄 팁';
+      const pkeys=selectedPurposes.map(x=>Object.entries(data).find(([,v])=>v===x)?.[0]);
+      const tip=seaAdditions[0] ? `🌦️ ${seaAdditions[0]} — 출발 직전 확인이 요즘 바다 나들이의 기본이에요.` : pkeys.includes('photo') ? '📸 리뷰에서 가장 많았어요: 해 지기 1시간 전, 빛이 제일 예뻐요.' : pkeys.includes('surf') ? '🏄 요즘 서핑은 파도 체크부터. 입수 전 해변 강습 정보를 먼저 확인해요.' : pkeys.includes('food') ? '🦪 인기 리뷰 팁: 웨이팅 앱으로 줄 서고 해변 산책을 먼저 즐겨요.' : '⛱️ 돗자리·물·이어폰만 챙겨도 충분해요. 아무것도 안 하는 시간이 최고의 코스!';
+      document.querySelector('#tipText').textContent=tip;
+      document.querySelector('#spot').textContent=place.name.toUpperCase();
+      const all=[...new Set([...selectedPurposes.flatMap(x=>x.items),...seaAdditions])];
+      items.innerHTML=all.map((x,i)=>`<li><input id="i${i}" type="checkbox"><span>${x}</span></li>`).join(''); result.classList.add('show');
+      items.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{const checked=items.querySelectorAll('input:checked').length;if(checked===all.length){const t=document.querySelector('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3600)}}));
+    }
+    document.querySelectorAll('.purpose').forEach(btn=>btn.addEventListener('click',()=>{
+      const purpose=data[btn.dataset.key], already=selectedPurposes.includes(purpose); selectedPurposes=already?selectedPurposes.filter(x=>x!==purpose):[...selectedPurposes,purpose]; btn.classList.toggle('active',!already);
+      if(!selectedPurposes.length){result.classList.remove('show');return;}
+      renderResult(); result.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+    document.querySelector('#share').addEventListener('click',async()=>{if(!selectedPurposes.length)return; const all=[...new Set([...selectedPurposes.flatMap(x=>x.items),...seaAdditions])]; const text=`파랑 | ${selectedSpot ? selectedSpot.name+' · ' : ''}${selectedPurposes.map(x=>x.strong).join(' · ')}\n`+all.map(x=>'□ '+x).join('\n'); try{await navigator.clipboard.writeText(text); document.querySelector('#share').textContent='복사했어요!'; setTimeout(()=>document.querySelector('#share').textContent='체크리스트 복사하기',1600)}catch(e){alert(text)}});
+    const recordKey='parang-blue-log';
+    function records(){return JSON.parse(localStorage.getItem(recordKey)||'[]')}
+    const seedReviews=[{id:'g1',spot:'광안리 해수욕장',author:'파랑 에디터',text:'해 질 무렵 광안대교 불빛이 켜지는 순간이 정말 멋졌어요.',likes:38},{id:'s1',spot:'송정 해수욕장',author:'파랑 에디터',text:'파도도 좋고, 초보 서핑 강습 후 마시는 커피가 완벽했어요.',likes:27},{id:'c1',spot:'청사포',author:'파랑 에디터',text:'등대까지 천천히 걷는 길이 가장 기억에 남아요. 노을 추천!',likes:32},{id:'d1',spot:'다대포 해수욕장',author:'파랑 에디터',text:'넓은 갯벌과 일몰 덕분에 오래 앉아 있고 싶었던 바다예요.',likes:25}];
+    function likedIds(){return JSON.parse(localStorage.getItem('parang-liked-review-ids')||'[]')}
+    function likeButton(id,likes,attr='data-id'){const used=likedIds().includes(id);return `<button class="like" ${attr}="${id}">${used?'♥ 좋아요 취소':'♥ 좋아요'} · ${likes}</button>`}
+    function renderPopular(spot){const user=records().filter(r=>r.public&&r.spot===spot).map((r,i)=>({...r,id:r.id||`u${i}`,likes:r.likes||0,author:r.author||'파랑 여행자'})),liked=JSON.parse(localStorage.getItem('parang-seed-likes')||'{}');const seed=seedReviews.filter(r=>r.spot===spot).map(r=>({...r,likes:r.likes+(liked[r.id]||0)}));const all=[...seed,...user].sort((a,b)=>b.likes-a.likes);document.querySelector('#popularSpot').textContent=spot;document.querySelector('#popularList').innerHTML=all.length?all.map(r=>`<article class="popular-review"><div class="popular-head"><b>${r.likes?'♥ ':''}${r.likes} 좋아요</b><span>${r.date||'파랑 추천'}</span></div><span class="author">${r.author||'파랑 여행자'}</span><p>${r.text}</p>${likeButton(r.id,r.likes)}</article>`).join(''):'<p class="empty">첫 공개 리뷰를 남겨보세요.</p>';document.querySelector('#popular').classList.add('show');document.querySelectorAll('#popular .like').forEach(b=>b.addEventListener('click',()=>likeReview(b.dataset.id,spot)));}
+    function likeReview(id,spot){let used=likedIds(),undo=used.includes(id);used=undo?used.filter(x=>x!==id):[...used,id];localStorage.setItem('parang-liked-review-ids',JSON.stringify(used));const list=records();const idx=list.findIndex(r=>r.id===id);if(idx>=0){list[idx].likes=Math.max(0,(list[idx].likes||0)+(undo?-1:1));localStorage.setItem(recordKey,JSON.stringify(list))}else{const key='parang-seed-likes';const liked=JSON.parse(localStorage.getItem(key)||'{}');liked[id]=Math.max(0,(liked[id]||0)+(undo?-1:1));localStorage.setItem(key,JSON.stringify(liked))}renderPopular(spot)}
+    function allPublicReviews(){const liked=JSON.parse(localStorage.getItem('parang-seed-likes')||'{}');return [...seedReviews.map(r=>({...r,likes:r.likes+(liked[r.id]||0),date:'파랑 추천'})),...records().filter(r=>r.public).map(r=>({...r,likes:r.likes||0}))]}
+    function renderReviewFeed(){const order=document.querySelector('#reviewOrder').value, filter=document.querySelector('#reviewFilter').value;let list=allPublicReviews().filter(r=>filter==='all'||r.spot===filter);list.sort((a,b)=>order==='popular'?b.likes-a.likes:(b.id||'').localeCompare(a.id||''));const el=document.querySelector('#reviewFeed');el.innerHTML=list.length?list.map(r=>`<article class="record"><div class="record-head"><b>${r.spot}</b><span class="record-date">${r.date}</span></div><p>${r.text}</p>${(r.photos||[]).map(p=>`<img class="review-photo" src="${p}" alt="${r.spot} 리뷰 사진">`).join('')}${likeButton(r.id,r.likes,'data-feed-id')}</article>`).join(''):'<p class="empty">조건에 맞는 공개 리뷰가 없어요.</p>';document.querySelectorAll('[data-feed-id]').forEach(b=>b.addEventListener('click',()=>{likeReview(b.dataset.feedId,selectedSpot?.name||'광안리 해수욕장');renderReviewFeed()}));}
+    function renderRecords(){const list=records(), el=document.querySelector('#records');el.innerHTML=list.length?list.map(r=>`<article class="record"><div class="record-head"><b>${r.spot} ${r.public?'🌐':'🔒'}</b><span class="record-date">${r.date}</span></div><p>${r.text}</p>${(r.photos||[]).map(p=>`<img class="review-photo" src="${p}" alt="${r.spot} 방문 사진">`).join('')}</article>`).join(''):'<p class="empty">아직 남긴 바다 기록이 없어요. 첫 페이지를 채워볼까요?</p>'}
+    function loadProfile(){const name=localStorage.getItem('parang-profile')||'파랑 여행자',bio=localStorage.getItem('parang-bio')||'',photo=localStorage.getItem('parang-avatar')||'';document.querySelector('#profileName').value=name;document.querySelector('#profileBio').value=bio;const avatar=document.querySelector('#avatar');avatar.textContent=photo?'':(name.trim().charAt(0)||'P');avatar.style.backgroundImage=photo?`url('${photo}')`:''}
+    document.querySelector('#profileName').addEventListener('input',e=>{const name=e.target.value||'파랑 여행자';localStorage.setItem('parang-profile',name);document.querySelector('#avatar').textContent=name.trim().charAt(0)||'P'});
+    document.querySelector('#profileBio').addEventListener('input',e=>localStorage.setItem('parang-bio',e.target.value));
+    document.querySelector('#openMy').addEventListener('click',()=>{document.querySelector('#myPage').classList.add('show');document.querySelector('#myPage').setAttribute('aria-hidden','false');loadProfile();renderRecords()});
+    document.querySelector('#closeMy').addEventListener('click',()=>document.querySelector('#myPage').classList.remove('show'));
+    document.querySelector('#openReviews').addEventListener('click',()=>{document.querySelector('#reviewPage').classList.add('show');renderReviewFeed()});
+    document.querySelector('#closeReviews').addEventListener('click',()=>document.querySelector('#reviewPage').classList.remove('show'));
+    document.querySelector('#reviewOrder').addEventListener('change',renderReviewFeed);document.querySelector('#reviewFilter').addEventListener('change',renderReviewFeed);
+    function shrink(file,max=1000,q=.72){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',q))};im.onerror=reject;im.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
+    document.querySelector('#profilePhoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const p=await shrink(f,500,.78);localStorage.setItem('parang-avatar',p);loadProfile()});
+    document.querySelector('#saveReview').addEventListener('click',async()=>{const spot=document.querySelector('#reviewSpot').value,text=document.querySelector('#reviewText').value.trim(),files=Array.from(document.querySelector('#reviewPhoto').files||[]),isPublic=document.querySelector('#reviewPublic').checked;if(!spot||!text){alert('바다와 리뷰를 모두 입력해 주세요.');return}if(files.length>6){alert('사진은 한 번에 최대 6장까지 올릴 수 있어요.');return}if(files.some(f=>f.size>12000000)){alert('사진 한 장은 12MB 이하로 선택해 주세요.');return}let photos=[];try{photos=await Promise.all(files.map(f=>shrink(f,800,.65)))}catch(e){alert('사진을 읽지 못했어요. 다른 사진을 선택해 주세요.');return}const list=records();list.unshift({id:`r${Date.now()}`,spot,text,photos,public:isPublic,likes:0,date:new Date().toLocaleDateString('ko-KR')});try{localStorage.setItem(recordKey,JSON.stringify(list))}catch(e){alert('저장 공간이 부족해요. 사진 수를 줄이거나 이전 기록을 정리해 주세요.');return}document.querySelector('#reviewSpot').value='';document.querySelector('#reviewText').value='';document.querySelector('#reviewPhoto').value='';document.querySelector('#reviewPublic').checked=false;renderRecords();if(selectedSpot?.name===spot)renderPopular(spot)});
+    // 새 리뷰에는 작성 당시의 프로필 이름을 함께 기록합니다.
+    document.querySelector('#saveReview').addEventListener('click',()=>setTimeout(()=>{const list=records();if(list[0]&&!list[0].author){list[0].author=localStorage.getItem('parang-profile')||'파랑 여행자';localStorage.setItem(recordKey,JSON.stringify(list));}},0));
+  </script>
+</body>
+</html>
